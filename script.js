@@ -1,3 +1,6 @@
+
+const API_BASE = "https://socialdown.wispbyte.app";
+
 const translations = {
   en: {
     tag:"FREE SOCIAL MEDIA DOWNLOADER", heading:"Download Videos From Social Media",
@@ -52,10 +55,12 @@ function translatePage() {
   document.documentElement.lang = language;
   document.documentElement.dir = language === "ar" ? "rtl" : "ltr";
   document.body.dir = language === "ar" ? "rtl" : "ltr";
+
   document.querySelectorAll("[data-i18n]").forEach(el => {
     const value = t[el.dataset.i18n];
     if (value) el.textContent = value;
   });
+
   videoInput.placeholder = t.placeholder;
   languageBtn.textContent = language === "en" ? "العربية" : "English";
 }
@@ -93,6 +98,7 @@ if (localStorage.getItem("sd-theme") === "light") {
 pasteBtn.addEventListener("click", async () => {
   try {
     const value = await navigator.clipboard.readText();
+
     if (value) {
       videoInput.value = value;
       showStatus(translations[language].clipboard, "success");
@@ -115,7 +121,9 @@ downloadBtn.addEventListener("click", async () => {
 
   try {
     const parsed = new URL(url);
-    if (!["http:", "https:"].includes(parsed.protocol)) throw new Error();
+    if (!["http:", "https:"].includes(parsed.protocol)) {
+      throw new Error();
+    }
   } catch {
     showStatus("Invalid URL.", "error");
     return;
@@ -126,21 +134,32 @@ downloadBtn.addEventListener("click", async () => {
   showStatus(t.loading);
 
   try {
-    const response = await fetch("/api/parse", {
-      method:"POST",
-      headers:{"Content-Type":"application/json"},
-      body:JSON.stringify({url})
+    const response = await fetch(`${API_BASE}/api/parse`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({ url })
     });
+
     const data = await response.json();
-    if (!response.ok || !data.success) throw new Error(data.error || t.failed);
+
+    if (!response.ok || !data.success) {
+      throw new Error(data.error || t.failed);
+    }
 
     videoTitle.textContent = data.title;
     videoPreview.src = data.download_url;
     saveBtn.href = data.download_url;
     saveBtn.download = data.filename || "SocialDown_Video.mp4";
+
     resultBox.hidden = false;
     showStatus(t.ready, "success");
-    resultBox.scrollIntoView({behavior:"smooth", block:"start"});
+    resultBox.scrollIntoView({
+      behavior: "smooth",
+      block: "start"
+    });
+
   } catch (error) {
     showStatus(error.message || t.failed, "error");
   } finally {
