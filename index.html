@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SocialDown makes it easy to download videos and photos from supported social media platforms. Paste a link, preview the content, and save it in one place.">
+  <meta name="theme-color" content="#080b1c">
+  <meta name="robots" content="index,follow">
+  <title>SocialDown — Download Videos & Photos</title>
+
+  <!-- Social sharing preview: upload socialdown-share.png to the repository root -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="SocialDown">
+  <meta property="og:title" content="SocialDown — Download Videos & Photos">
+  <meta property="og:description" content="Download videos and photos from supported social media platforms. Fast, easy, and all in one place.">
+  <meta property="og:url" content="https://socialdown.cc.cd/">
+  <meta property="og:image" content="https://socialdown.cc.cd/socialdown-share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="SocialDown — Download Videos & Photos">
+  <meta name="twitter:description" content="Download videos and photos from supported social media platforms. Fast, easy, and all in one place.">
+  <meta name="twitter:image" content="https://socialdown.cc.cd/socialdown-share.png">
+
+  <link rel="icon" type="image/png" href="./socialdown-logo.png">
+  <link rel="apple-touch-icon" href="./socialdown-logo.png">
+  <link rel="preconnect" href="https://socialdown.wispbyte.app">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="header">
+  <a href="/" class="brand" aria-label="SocialDown home">
+    <img class="brand-logo" src="./socialdown-logo.png" alt="SocialDown logo">
+    <span class="brand-name">Social<span>Down</span></span>
+  </a>
+
+  <nav class="header-actions" aria-label="Main controls">
+    <button id="languageBtn" class="header-btn" type="button">العربية</button>
+    <button id="themeBtn" class="header-btn theme-btn" type="button" aria-label="Toggle theme">☀</button>
+  </nav>
+</header>
+
+<main class="main">
+  <section class="hero">
+    <div class="hero-copy">
+      <div class="tag"><span class="tag-dot"></span><span data-i18n="tag">FREE SOCIAL MEDIA DOWNLOADER</span></div>
+      <h1 data-i18n="heading">Download videos & photos from social media</h1>
+      <p class="description" data-i18n="description">Your simple place to get videos and photos from supported platforms. Paste a link, preview the content, and save it.</p>
+    </div>
+
+    <section class="download-card" aria-label="Downloader">
+      <label for="videoUrl" data-i18n="inputLabel">Paste a video or photo link</label>
+      <div class="input-row">
+        <div class="input-wrapper">
+          <span class="link-symbol" aria-hidden="true">↗</span>
+          <input id="videoUrl" type="url" placeholder="Paste a social media link here..." autocomplete="url">
+          <button id="pasteBtn" class="paste-btn" type="button" data-i18n="paste">Paste</button>
+        </div>
+        <button id="downloadBtn" class="download-btn" type="button">
+          <span data-i18n="getContent">Get content</span><span aria-hidden="true">↓</span>
+        </button>
+      </div>
+      <p class="small-note" data-i18n="note">Fast, simple, and free to use.</p>
+    </section>
+
+    <div id="status" class="status" role="status" aria-live="polite"></div>
+
+    <section id="result" class="result" hidden>
+      <div class="result-heading">
+        <div>
+          <span class="eyebrow" data-i18n="resultEyebrow">CONTENT PREVIEW</span>
+          <h2 data-i18n="resultTitle">Your content is ready</h2>
+        </div>
+        <span class="ready-mark" aria-hidden="true">✓</span>
+      </div>
+      <div class="preview-layout">
+        <div class="preview-media">
+          <img id="thumbnailPreview" class="thumbnail-preview" alt="" hidden>
+          <video id="videoPreview" controls playsinline preload="metadata" hidden></video>
+        </div>
+        <div class="preview-details">
+          <h3 id="videoTitle"></h3>
+          <p id="contentDescription" class="content-description" data-i18n="contentDescription">Preview your content, then choose an available download option.</p>
+          <div id="mediaOptions" class="media-options"></div>
+        </div>
+      </div>
+    </section>
+  </section>
+
+  <section class="platforms-section">
+    <div class="section-heading">
+      <span class="eyebrow" data-i18n="platformEyebrow">ONE PLACE, MANY PLATFORMS</span>
+      <h2 data-i18n="platformTitle">Platforms we support</h2>
+    </div>
+    <div class="platform-list" aria-label="Supported platforms">
+      <span>TikTok</span><span>Instagram</span><span>Facebook</span><span>YouTube</span>
+      <span>X</span><span>Pinterest</span><span>Reddit</span><span>Snapchat</span>
+    </div>
+    <p class="platform-note" data-i18n="platformNote">Availability depends on the platform and the source link.</p>
+  </section>
+
+  <section class="features">
+    <div class="section-heading">
+      <span class="eyebrow" data-i18n="featuresEyebrow">MADE TO BE SIMPLE</span>
+      <h2 data-i18n="featuresTitle">Why SocialDown?</h2>
+    </div>
+    <div class="feature-grid">
+      <article class="feature">
+        <div class="feature-icon">⚡</div>
+        <h3 data-i18n="feature1Title">Quick</h3>
+        <p data-i18n="feature1Desc">Get available content links in a few simple steps.</p>
+      </article>
+      <article class="feature">
+        <div class="feature-icon">✦</div>
+        <h3 data-i18n="feature2Title">Easy to use</h3>
+        <p data-i18n="feature2Desc">Just paste a link and view the available options.</p>
+      </article>
+      <article class="feature">
+        <div class="feature-icon">▣</div>
+        <h3 data-i18n="feature3Title">Phone friendly</h3>
+        <p data-i18n="feature3Desc">A responsive experience on phones, tablets, and computers.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="about">
+    <div class="about-logo"><img src="./socialdown-logo.png" alt="" loading="lazy"></div>
+    <span class="eyebrow" data-i18n="aboutEyebrow">ABOUT THE PROJECT</span>
+    <h2 data-i18n="aboutTitle">Everything you need in one place</h2>
+    <p data-i18n="aboutDesc">SocialDown is a simple online tool that helps you access downloadable videos and photos from supported social media platforms. Paste a public link, preview the available content, and choose an option. Only save content you own or have permission to download.</p>
+  </section>
+</main>
+
+<footer class="footer">
+  <a href="/" class="footer-brand">Social<span>Down</span></a>
+  <p>© 2026 SocialDown. <span data-i18n="rights">All rights reserved.</span></p>
+  <p data-i18n="footerText">Download · Save · Share</p>
+</footer>
+
+<script src="./script.js"></script>
+</body>
+</html>
