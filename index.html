@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SocialDown makes it easy to download videos and images from supported social media platforms. Paste a link, preview the content, and download it in one place.">
+  <meta name="theme-color" content="#090b16">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="SocialDown">
+  <meta property="og:title" content="SocialDown — Download Videos & Images">
+  <meta property="og:description" content="Download videos and images from supported social media platforms. Fast, simple, and all in one place.">
+  <meta property="og:image" content="https://socialdown.cc.cd/socialdown-share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="SocialDown — Download Videos & Images">
+  <meta name="twitter:description" content="Download videos and images from supported social media platforms. Fast, simple, and all in one place.">
+  <meta name="twitter:image" content="https://socialdown.cc.cd/socialdown-share.png">
+  <title>SocialDown — Download Videos & Images</title>
+  <link rel="icon" type="image/svg+xml" href="./socialdown-logo.svg">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="header">
+  <a href="/" class="brand" aria-label="SocialDown home">
+    <img src="./socialdown-logo.svg" alt="" class="brand-logo">
+    <span>Social<span class="brand-accent">Down</span></span>
+  </a>
+  <div class="header-actions">
+    <button id="languageBtn" class="header-btn" type="button">العربية</button>
+    <button id="themeBtn" class="header-btn theme-toggle" type="button" aria-label="Toggle theme">☀️</button>
+  </div>
+</header>
+
+<main class="main">
+  <section class="hero">
+    <div class="tag"><span class="tag-dot"></span><span data-i18n="tag">SOCIAL MEDIA DOWNLOADER</span></div>
+    <h1 data-i18n="heading">Your content. Ready to save.</h1>
+    <p class="description" data-i18n="description">Download videos and images from supported social media platforms with one simple link.</p>
+
+    <div class="platform-list" aria-label="Supported platforms">
+      <span>TikTok</span><span>Instagram</span><span>Facebook</span><span>YouTube</span>
+      <span>X</span><span>Pinterest</span><span>Reddit</span><span>Snapchat</span>
+    </div>
+
+    <div class="download-card">
+      <label for="videoUrl" data-i18n="inputLabel">Paste a media link</label>
+      <div class="input-wrapper">
+        <input id="videoUrl" type="url" placeholder="Paste video or image URL..." autocomplete="url">
+        <button id="pasteBtn" class="paste-btn" type="button" data-i18n="paste">Paste</button>
+      </div>
+      <button id="downloadBtn" class="download-btn" type="button">
+        <span data-i18n="fetch">Get media</span><span aria-hidden="true">↗</span>
+      </button>
+      <p class="small-note" data-i18n="note">Free, simple, and works on mobile and desktop.</p>
+    </div>
+
+    <div id="status" class="status" role="status" aria-live="polite"></div>
+
+    <section id="result" class="result" hidden>
+      <div class="result-heading">
+        <div>
+          <span class="eyebrow" data-i18n="readyLabel">CONTENT FOUND</span>
+          <h2 data-i18n="resultTitle">Your media is ready</h2>
+        </div>
+        <span class="ready-mark">✓</span>
+      </div>
+      <div class="media-preview">
+        <img id="thumbnailPreview" class="thumbnail-preview" alt="Media thumbnail" hidden>
+        <video id="videoPreview" controls playsinline hidden></video>
+      </div>
+      <div class="video-info">
+        <p id="videoTitle" class="video-title"></p>
+        <p id="videoDescription" class="video-description" data-i18n="resultDescription">Preview the available content, then choose download.</p>
+      </div>
+      <a id="saveBtn" class="save-btn" href="#">
+        <span data-i18n="save">Download media</span><span aria-hidden="true">↓</span>
+      </a>
+    </section>
+
+    <!-- Native ad placement -->
+    <div class="ad-slot ad-native" aria-label="Advertisement">
+      <span class="ad-label" data-i18n="adLabel">Advertisement</span>
+      <div id="container-75a2b75f27763c24ee8b1d71c16546d6"></div>
+    </div>
+
+    <!-- 300x250 ad placement -->
+    <div class="ad-slot ad-rectangle" aria-label="Advertisement">
+      <span class="ad-label" data-i18n="adLabel">Advertisement</span>
+      <div class="ad-300x250">
+        <script>
+          atOptions = {
+            'key' : '99a6d49b9c518acc64c5409a346be470',
+            'format' : 'iframe',
+            'height' : 250,
+            'width' : 300,
+            'params' : {}
+          };
+        </script>
+        <script data-cfasync="false" src="https://bellnewyork.org/22/99a6d49b9c518acc64c5409a346be470"></script>
+      </div>
+    </div>
+  </section>
+
+  <!-- 728x90 ad placement: shown on wider screens -->
+  <div class="ad-slot ad-leaderboard" aria-label="Advertisement">
+    <span class="ad-label" data-i18n="adLabel">Advertisement</span>
+    <div class="ad-728x90">
+      <script>
+        atOptions = {
+          'key' : '3327c37685e95b41c2123e444f3c6249',
+          'format' : 'iframe',
+          'height' : 90,
+          'width' : 728,
+          'params' : {}
+        };
+      </script>
+      <script data-cfasync="false" src="https://bellnewyork.org/22/3327c37685e95b41c2123e444f3c6249"></script>
+    </div>
+  </div>
+
+  <!-- 320x50 ad placement: shown on narrow screens -->
+  <div class="ad-slot ad-mobile" aria-label="Advertisement">
+    <span class="ad-label" data-i18n="adLabel">Advertisement</span>
+    <div class="ad-320x50">
+      <script>
+        atOptions = {
+          'key' : '8bffa53a24a387549905ef1ad2f23bfd',
+          'format' : 'iframe',
+          'height' : 50,
+          'width' : 320,
+          'params' : {}
+        };
+      </script>
+      <script data-cfasync="false" src="https://bellnewyork.org/22/8bffa53a24a387549905ef1ad2f23bfd"></script>
+    </div>
+  </div>
+
+  <section class="features">
+    <div class="section-heading">
+      <span class="eyebrow" data-i18n="whyEyebrow">MADE TO BE SIMPLE</span>
+      <h2 data-i18n="featuresTitle">Why SocialDown?</h2>
+    </div>
+    <div class="feature-grid">
+      <article class="feature"><div class="feature-icon">⚡</div><h3 data-i18n="feature1Title">Quick</h3><p data-i18n="feature1Desc">Get available media links in a few simple steps.</p></article>
+      <article class="feature"><div class="feature-icon">◇</div><h3 data-i18n="feature2Title">Straightforward</h3><p data-i18n="feature2Desc">No complicated process. Just paste a link.</p></article>
+      <article class="feature"><div class="feature-icon">▣</div><h3 data-i18n="feature3Title">Everywhere</h3><p data-i18n="feature3Desc">Designed for phones, tablets, and computers.</p></article>
+    </div>
+  </section>
+
+  <section class="about">
+    <span class="eyebrow" data-i18n="aboutEyebrow">ABOUT THE PROJECT</span>
+    <h2 data-i18n="aboutTitle">One place for your media links</h2>
+    <p data-i18n="aboutDesc">SocialDown is a simple online tool that helps you retrieve downloadable videos and images from supported social media platforms. Use it only for content you own or have permission to save.</p>
+  </section>
+</main>
+
+<footer class="footer">
+  <a href="/" class="footer-brand"><img src="./socialdown-logo.svg" alt="">SocialDown</a>
+  <p>© 2026 SocialDown. <span data-i18n="rights">All rights reserved.</span></p>
+  <p data-i18n="footerText">Made to keep things simple.</p>
+</footer>
+
+<!-- Native ad loader -->
+<script async fetchpriority="high" data-cfasync="false" src="https://bellnewyork.org/21/75a2b75f27763c24ee8b1d71c16546d6"></script>
+<script src="./script.js"></script>
+</body>
+</html>
