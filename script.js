@@ -150,8 +150,9 @@ downloadBtn.addEventListener("click", async () => {
 
     videoTitle.textContent = data.title;
     videoPreview.src = data.download_url;
-    saveBtn.href = data.download_url;
-    saveBtn.download = data.filename || "SocialDown_Video.mp4";
+    saveBtn.href = `${API_BASE}/api/download?url=${encodeURIComponent(data.download_url)}&filename=${encodeURIComponent(data.filename || "SocialDown_Video.mp4")}`;
+saveBtn.removeAttribute("target");
+saveBtn.removeAttribute("download");
 
     resultBox.hidden = false;
     showStatus(t.ready, "success");
