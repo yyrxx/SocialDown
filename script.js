@@ -2,7 +2,7 @@
 // If you host the frontend somewhere else (GitHub Pages, Netlify...),
 // set window.SOCIALDOWN_API_BASE before this file loads, e.g.
 //   <script>window.SOCIALDOWN_API_BASE = "https://your-backend.example.com";</script>
-const API_BASE = (typeof window !== "undefined" && window.SOCIALDOWN_API_BASE) || "https://YOUR-BACKEND-URL";
+const API_BASE = (typeof window !== "undefined" && window.SOCIALDOWN_API_BASE) || "https://socialdown.wispbyte.app";
 
 const translations = {
   en: {
